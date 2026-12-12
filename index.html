@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adota Pet | Adoção de Animais</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <nav class="navegacao">
+            <a href="#" class="logo">🐾 Adota Pet</a>
+
+            <div class="menu">
+                <a href="#inicio">Início</a>
+                <a href="#animais">Animais</a>
+                <a href="#cadastro">Cadastrar animal</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+
+            <p class="hero-subtitulo">
+                💗 Um gesto de amor transforma vidas
+            </p>
+
+            <h1>
+                Encontre um amigo para a vida toda!
+            </h1>
+
+            <p class="hero-descricao">
+                Muitos animais estão esperando por uma família.<br>
+                Abra seu coração e encontre seu novo melhor amigo.
+            </p>
+
+            <a href="#animais" class="botao-principal">
+                Conheça nossos animais
+            </a>
+
+        </div>
+    </section>
+
+    <!-- LISTA DE ANIMAIS -->
+    <section class="secao-animais" id="animais">
+
+        <div class="titulo-secao">
+            <p class="subtitulo">🐾 Nossos amiguinhos</p>
+
+            <h2>Encontre seu novo melhor amigo</h2>
+
+            <p>
+                Esses animais estão esperando por uma família.
+            </p>
+        </div>
+
+        <!-- FILTRO E CONSULTA POR ID -->
+        <div class="filtros">
+
+            <select id="filtro-especie">
+                <option value="Todos">Todos os animais</option>
+                <option value="Cachorro">Cachorros</option>
+                <option value="Gato">Gatos</option>
+                <option value="Outro">Outros</option>
+            </select>
+
+            <input
+                type="number"
+                id="consulta-id"
+                placeholder="Digite o ID do animal..."
+                min="1"
+            >
+
+            <button type="button" id="buscar-id" class="botao-consultar">
+                🔎 Consultar por ID
+            </button>
+
+        </div>
+
+        <p id="mensagem" class="mensagem"></p>
+
+        <!-- OS CARDS SERÃO INSERIDOS PELO JAVASCRIPT -->
+        <div id="lista-animais" class="lista-animais">
+            <p>Carregando animais...</p>
+        </div>
+
+    </section>
+
+    <!-- CADASTRO DE ANIMAL -->
+    <section class="secao-cadastro" id="cadastro">
+
+        <div class="titulo-secao">
+            <p class="subtitulo">💗 Faça parte dessa causa</p>
+
+            <h2>Cadastrar um animal</h2>
+
+            <p>
+                Ajude mais animais a encontrarem um lar.
+            </p>
+        </div>
+
+        <form id="form-animal" class="formulario">
+
+            <div class="campo">
+                <label for="nome">Nome do animal</label>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Digite o nome"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="especie">Espécie</label>
+                <select id="especie" required>
+                    <option value="">Selecione a espécie</option>
+                    <option value="Cachorro">Cachorro</option>
+                    <option value="Gato">Gato</option>
+                    <option value="Outro">Outro</option>
+                </select>
+            </div>
+
+            <!-- ESCOLHA DA FOTO -->
+            
+            <div class="campo campo-imagens" id="campo-imagens" hidden>
+                <label>Escolha uma foto para o animal</label>
+                <div id="galeria-imagens" class="galeria-imagens"></div>
+                <small id="aviso-imagem">Selecione uma das fotos.</small>
+            </div>
+
+
+
+            <div class="campo">
+                <label for="raca">Raça</label>
+                <input
+                    type="text"
+                    id="raca"
+                    placeholder="Digite a raça"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="idade">Idade</label>
+                <input
+                    type="number"
+                    id="idade"
+                    min="0"
+                    placeholder="Idade em anos"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="porte">Porte</label>
+                <select id="porte" required>
+                    <option value="">Selecione o porte</option>
+                    <option value="Pequeno">Pequeno</option>
+                    <option value="Médio">Médio</option>
+                    <option value="Grande">Grande</option>
+                </select>
+            </div>
+
+            <p id="mensagem-formulario" class="mensagem-formulario"></p>
+
+            <div class="botoes-formulario">
+
+                <button
+                    type="submit"
+                    id="botao-enviar"
+                    class="botao-principal"
+                >
+                    Cadastrar animal
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelar-edicao"
+                    class="botao-cancelar"
+                    hidden
+                >
+                    Cancelar edição
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <p>🐾 Adota Pet</p>
+        <p>Adotar é um gesto de amor. Faça a diferença!</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
