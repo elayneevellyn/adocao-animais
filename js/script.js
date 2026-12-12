@@ -420,3 +420,5 @@ document.getElementById("consulta-id").addEventListener(
 
 // CARREGAR AO ABRIR A PÁGINA
 carregarAnimais();
+
+// Teste de atualização do GitHub
