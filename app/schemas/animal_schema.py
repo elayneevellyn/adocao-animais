@@ -7,6 +7,7 @@ class AnimalCreate(BaseModel):
     raca: str = Field(min_length=1)
     idade: int = Field(ge=0)
     porte: str = Field(min_length=1)
+    telefone: str = Field(min_length=1)
     imagem: str = Field(min_length=1)
 
 
@@ -19,5 +20,6 @@ class AnimalResponse(BaseModel):
     raca: str
     idade: int
     porte: str
+    telefone: str
     imagem: str
     status: str

@@ -32,6 +32,7 @@ def inserir_animal(animal: AnimalCreate):
         raca=animal.raca,
         idade=animal.idade,
         porte=animal.porte,
+        telefone=animal.telefone,
         imagem=animal.imagem,
         status="Disponível"
     )
@@ -73,6 +74,7 @@ def alterar_animal(animal_id: int, dados: AnimalCreate):
         raca=dados.raca,
         idade=dados.idade,
         porte=dados.porte,
+        telefone=dados.telefone,
         imagem=dados.imagem,
         status=animal.status
     )

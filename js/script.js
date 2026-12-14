@@ -11,6 +11,7 @@ const botaoCancelar = document.getElementById("cancelar-edicao");
 const campoEspecie = document.getElementById("especie");
 const campoImagens = document.getElementById("campo-imagens");
 const galeriaImagens = document.getElementById("galeria-imagens");
+const campoTelefone = document.getElementById("telefone");
 
 // Elementos do modal
 const modalDetalhes = document.getElementById("modal-detalhes");
@@ -126,6 +127,9 @@ function abrirDetalhes(animal) {
 
     document.getElementById("detalhe-porte").textContent =
         animal.porte;
+
+    document.getElementById("detalhe-telefone").textContent =
+        animal.telefone || "Não informado";
 
     const status = document.getElementById("detalhe-status");
 
@@ -267,6 +271,9 @@ function editarAnimal(animal) {
     document.getElementById("idade").value = animal.idade;
     document.getElementById("porte").value = animal.porte;
 
+    // Preencher o telefone salvo
+    campoTelefone.value = animal.telefone || "";
+
     botaoEnviar.textContent = "Salvar alterações";
     botaoCancelar.hidden = false;
 
@@ -392,14 +399,17 @@ formulario.addEventListener("submit", async (evento) => {
         raca: document.getElementById("raca").value.trim(),
         idade: Number(idadeDigitada),
         porte: document.getElementById("porte").value,
+        telefone: campoTelefone.value.trim(),
         imagem: imagemEscolhida
     };
 
+    // VALIDAR CAMPOS OBRIGATÓRIOS
     if (
         !animal.nome ||
         !animal.especie ||
         !animal.raca ||
         !animal.porte ||
+        !animal.telefone ||
         idadeDigitada === "" ||
         !Number.isInteger(animal.idade) ||
         animal.idade < 0 ||
