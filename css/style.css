@@ -540,6 +540,7 @@ a {
     width: 100%;
     height: 120px;
     object-fit: cover;
+    object-position: center 30%;
 }
 
 .opcao-imagem input {
@@ -562,4 +563,144 @@ a {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+/* MODAL DE DETALHES */
+.modal-detalhes {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.65);
 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-detalhes[hidden] {
+    display: none !important;
+}
+
+.conteudo-modal {
+    position: relative;
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    animation: aparecer-modal 0.25s ease;
+}
+
+@keyframes aparecer-modal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+
+    background: #fff;
+    color: #555;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+#detalhe-imagem {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+.informacoes-modal {
+    padding: 24px;
+}
+
+.informacoes-modal h2 {
+    margin: 8px 0 12px;
+    color: #9b687b;
+}
+
+.dados-animal {
+    margin-top: 20px;
+    display: grid;
+    gap: 12px;
+}
+
+.dados-animal p {
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+.dados-animal strong {
+    color: #9b687b;
+}
+
+/* BOTÃO VER DETALHES */
+.botao-detalhes {
+    background: #f5dce6;
+    color: #925b72;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-detalhes:hover {
+    background: #edc5d5;
+}
+
+@media (max-width: 480px) {
+    .conteudo-modal {
+        max-width: 100%;
+    }
+
+    #detalhe-imagem {
+        height: 210px;
+    }
+
+    .informacoes-modal {
+        padding: 18px;
+    }
+}
+/* Ajuste dos cards de animais */
+.card-animal {
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+}
+
+/* Área dos botões */
+.acoes-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Botões dos cards */
+.acoes-card button {
+    box-sizing: border-box;
+    max-width: 100%;
+}

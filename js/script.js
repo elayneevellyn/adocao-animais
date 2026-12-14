@@ -12,6 +12,10 @@ const campoEspecie = document.getElementById("especie");
 const campoImagens = document.getElementById("campo-imagens");
 const galeriaImagens = document.getElementById("galeria-imagens");
 
+// Elementos do modal
+const modalDetalhes = document.getElementById("modal-detalhes");
+const botaoFecharModal = document.getElementById("fechar-modal");
+
 let todosAnimais = [];
 let animalEmEdicao = null;
 let imagemSelecionada = "";
@@ -97,12 +101,73 @@ function obterImagem(animal) {
 }
 
 
+// ABRIR DETALHES DO ANIMAL
+function abrirDetalhes(animal) {
+    document.getElementById("detalhe-imagem").src =
+        obterImagem(animal);
+
+    document.getElementById("detalhe-imagem").alt =
+        `Foto de ${animal.nome}`;
+
+    document.getElementById("detalhe-nome").textContent =
+        animal.nome;
+
+    document.getElementById("detalhe-id").textContent =
+        animal.id;
+
+    document.getElementById("detalhe-especie").textContent =
+        animal.especie;
+
+    document.getElementById("detalhe-raca").textContent =
+        animal.raca;
+
+    document.getElementById("detalhe-idade").textContent =
+        `${animal.idade} ${animal.idade === 1 ? "ano" : "anos"}`;
+
+    document.getElementById("detalhe-porte").textContent =
+        animal.porte;
+
+    const status = document.getElementById("detalhe-status");
+
+    status.textContent = animal.status || "Disponível";
+
+    modalDetalhes.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    botaoFecharModal.focus();
+}
+
+
+// FECHAR DETALHES
+function fecharDetalhes() {
+    modalDetalhes.hidden = true;
+    document.body.style.overflow = "";
+}
+
+
+// EVENTOS DO MODAL
+botaoFecharModal.addEventListener("click", fecharDetalhes);
+
+modalDetalhes.addEventListener("click", evento => {
+    if (evento.target === modalDetalhes) {
+        fecharDetalhes();
+    }
+});
+
+document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape" && !modalDetalhes.hidden) {
+        fecharDetalhes();
+    }
+});
+
+
 // EXIBIR ANIMAIS
 function exibirAnimais(animais) {
     listaAnimais.innerHTML = "";
 
     if (animais.length === 0) {
-        listaAnimais.innerHTML = "<p>Nenhum animal encontrado. 🐾</p>";
+        listaAnimais.innerHTML =
+            "<p>Nenhum animal encontrado. 🐾</p>";
         return;
     }
 
@@ -137,18 +202,51 @@ function exibirAnimais(animais) {
         const acoesCard = document.createElement("div");
         acoesCard.className = "acoes-card";
 
+        // BOTÃO VER DETALHES
+        const botaoDetalhes = document.createElement("button");
+        botaoDetalhes.type = "button";
+        botaoDetalhes.textContent = "Ver detalhes";
+        botaoDetalhes.className = "botao-detalhes";
+
+        botaoDetalhes.addEventListener("click", () => {
+            abrirDetalhes(animal);
+        });
+
+        // BOTÃO EDITAR
         const botaoEditar = document.createElement("button");
+        botaoEditar.type = "button";
         botaoEditar.textContent = "Editar";
         botaoEditar.className = "botao-editar";
-        botaoEditar.addEventListener("click", () => editarAnimal(animal));
 
+        botaoEditar.addEventListener("click", () => {
+            editarAnimal(animal);
+        });
+
+        // BOTÃO EXCLUIR
         const botaoExcluir = document.createElement("button");
+        botaoExcluir.type = "button";
         botaoExcluir.textContent = "Excluir";
         botaoExcluir.className = "botao-excluir";
-        botaoExcluir.addEventListener("click", () => excluirAnimal(animal));
 
-        acoesCard.append(botaoEditar, botaoExcluir);
-        info.append(titulo, detalhes, idade, porte, status, acoesCard);
+        botaoExcluir.addEventListener("click", () => {
+            excluirAnimal(animal);
+        });
+
+        acoesCard.append(
+            botaoDetalhes,
+            botaoEditar,
+            botaoExcluir
+        );
+
+        info.append(
+            titulo,
+            detalhes,
+            idade,
+            porte,
+            status,
+            acoesCard
+        );
+
         card.append(imagem, info);
 
         listaAnimais.appendChild(card);
@@ -219,7 +317,9 @@ async function excluirAnimal(animal) {
             cancelarEdicao();
         }
 
-        mensagem.textContent = `${animal.nome} foi excluído com sucesso! 🐾`;
+        mensagem.textContent =
+            `${animal.nome} foi excluído com sucesso! 🐾`;
+
         mensagem.style.color = "green";
 
         await carregarAnimais();
@@ -255,10 +355,13 @@ async function carregarAnimais() {
         }
 
         todosAnimais = await resposta.json();
+
         filtrarAnimais();
 
     } catch (erro) {
-        listaAnimais.textContent = "Não foi possível conectar à API.";
+        listaAnimais.textContent =
+            "Não foi possível conectar à API.";
+
         console.error(erro);
     }
 }
@@ -276,12 +379,12 @@ filtroEspecie.addEventListener("change", filtrarAnimais);
 formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
-    
     const imagemEscolhida = campoEspecie.value === "Outro"
-    ? imagemPadrao
-    : imagemSelecionada;
+        ? imagemPadrao
+        : imagemSelecionada;
 
-    const idadeDigitada = document.getElementById("idade").value;
+    const idadeDigitada =
+        document.getElementById("idade").value;
 
     const animal = {
         nome: document.getElementById("nome").value.trim(),
@@ -291,7 +394,6 @@ formulario.addEventListener("submit", async (evento) => {
         porte: document.getElementById("porte").value,
         imagem: imagemEscolhida
     };
-
 
     if (
         !animal.nome ||
@@ -305,6 +407,7 @@ formulario.addEventListener("submit", async (evento) => {
     ) {
         mensagem.textContent =
             "Preencha todos os campos e escolha uma foto.";
+
         mensagem.style.color = "red";
         return;
     }
@@ -334,11 +437,16 @@ formulario.addEventListener("submit", async (evento) => {
 
         if (!resposta.ok) {
             const erro = await resposta.json();
+
             console.error("Detalhes do erro:", erro);
-            throw new Error("A API não aceitou os dados enviados.");
+
+            throw new Error(
+                "A API não aceitou os dados enviados."
+            );
         }
 
         cancelarEdicao();
+
         await carregarAnimais();
 
         mensagem.textContent = estaEditando
@@ -350,6 +458,7 @@ formulario.addEventListener("submit", async (evento) => {
     } catch (erro) {
         mensagem.textContent = erro.message;
         mensagem.style.color = "red";
+
         console.error(erro);
     }
 });
@@ -379,6 +488,7 @@ async function consultarAnimalPorId() {
 
             mensagem.textContent = "Animal não encontrado.";
             mensagem.style.color = "red";
+
             return;
         }
 
@@ -389,25 +499,34 @@ async function consultarAnimalPorId() {
         const animal = await resposta.json();
 
         // Volta o filtro para todos os animais
-        document.getElementById("filtro-especie").value = "todos";
+        filtroEspecie.value = "Todos";
 
         exibirAnimais([animal]);
 
-        mensagem.textContent = `Animal ${animal.nome} encontrado com sucesso!`;
+        mensagem.textContent =
+            `Animal ${animal.nome} encontrado com sucesso!`;
+
         mensagem.style.color = "green";
 
     } catch (erro) {
-        mensagem.textContent = "Não foi possível consultar o animal.";
+        mensagem.textContent =
+            "Não foi possível consultar o animal.";
+
         mensagem.style.color = "red";
+
         console.error(erro);
     }
 }
 
+
+// BOTÃO DE CONSULTA POR ID
 document.getElementById("buscar-id").addEventListener(
     "click",
     consultarAnimalPorId
 );
 
+
+// PERMITIR CONSULTAR PRESSIONANDO ENTER
 document.getElementById("consulta-id").addEventListener(
     "keydown",
     evento => {
@@ -418,7 +537,5 @@ document.getElementById("consulta-id").addEventListener(
 );
 
 
-// CARREGAR AO ABRIR A PÁGINA
+// CARREGAR ANIMAIS AO ABRIR A PÁGINA
 carregarAnimais();
-
-// Teste de atualização do GitHub

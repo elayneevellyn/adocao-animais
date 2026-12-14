@@ -88,7 +88,7 @@
 
         <p id="mensagem" class="mensagem"></p>
 
-        <!-- OS CARDS SERÃO INSERIDOS PELO JAVASCRIPT -->
+        <!-- LISTA DE CARDS -->
         <div id="lista-animais" class="lista-animais">
             <p>Carregando animais...</p>
         </div>
@@ -131,14 +131,15 @@
             </div>
 
             <!-- ESCOLHA DA FOTO -->
-            
             <div class="campo campo-imagens" id="campo-imagens" hidden>
                 <label>Escolha uma foto para o animal</label>
+
                 <div id="galeria-imagens" class="galeria-imagens"></div>
-                <small id="aviso-imagem">Selecione uma das fotos.</small>
+
+                <small id="aviso-imagem">
+                    Selecione uma das fotos.
+                </small>
             </div>
-
-
 
             <div class="campo">
                 <label for="raca">Raça</label>
@@ -197,6 +198,78 @@
         </form>
 
     </section>
+
+    <!-- MODAL DE DETALHES DO ANIMAL -->
+    <div
+        id="modal-detalhes"
+        class="modal-detalhes"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="detalhe-nome"
+        hidden
+    >
+
+        <div class="conteudo-modal">
+
+            <button
+                type="button"
+                id="fechar-modal"
+                class="fechar-modal"
+                aria-label="Fechar detalhes"
+            >
+                &times;
+            </button>
+
+            <img
+                id="detalhe-imagem"
+                src=""
+                alt="Foto do animal"
+            >
+
+            <div class="informacoes-modal">
+
+                <p class="subtitulo">
+                    🐾 Conheça nosso amiguinho
+                </p>
+
+                <h2 id="detalhe-nome"></h2>
+
+                <span id="detalhe-status" class="status"></span>
+
+                <div class="dados-animal">
+
+                    <p>
+                        <strong>ID:</strong>
+                        <span id="detalhe-id"></span>
+                    </p>
+
+                    <p>
+                        <strong>Espécie:</strong>
+                        <span id="detalhe-especie"></span>
+                    </p>
+
+                    <p>
+                        <strong>Raça:</strong>
+                        <span id="detalhe-raca"></span>
+                    </p>
+
+                    <p>
+                        <strong>Idade:</strong>
+                        <span id="detalhe-idade"></span>
+                    </p>
+
+                    <p>
+                        <strong>Porte:</strong>
+                        <span id="detalhe-porte"></span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
     <!-- RODAPÉ -->
     <footer class="rodape">
